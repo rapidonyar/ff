@@ -224,4 +224,40 @@ mark();})();
  new MutationObserver(update).observe(document.getElementById('teams'),{childList:true,subtree:true});
  update();
 })();
-</script></body></html>
+</script><script>(()=>{
+'use strict';
+const tbody=document.getElementById('tbody');
+const fixtures=new Map();
+for(const card of document.querySelectorAll('.cal .jor')){
+ for(const li of card.querySelectorAll('li')){
+  const home=li.querySelector('.h [data-t]')?.textContent.trim();
+  const away=li.querySelector('.a [data-t]')?.textContent.trim();
+  const score=li.querySelector('b')?.textContent.trim();
+  if(home&&away&&score&&/^\d+\s*[–-]\s*\d+$/.test(score)){
+   const goals=score.split(/[–-]/).map(v=>v.trim());
+   fixtures.set(home+' – '+away,{home,away,goals});
+  }
+ }
+}
+function update(){
+ const selected=new Set([...document.querySelectorAll('#teams input:checked')].map(i=>i.nextElementSibling?.textContent.trim()));
+ for(const tr of tbody.querySelectorAll('tr')){
+  for(const td of tr.querySelectorAll('td')){
+   const original=td.dataset.src||td.textContent.trim();
+   const fixture=fixtures.get(original);
+   if(!fixture)continue;
+   td.dataset.src=original;
+   td.replaceChildren();
+   const name=(value)=>{const span=document.createElement('span');span.textContent=value;span.dataset.t=value;if(selected.has(value))span.classList.add('sel');td.append(span);};
+   name(fixture.home);
+   td.append(' ');
+   const result=document.createElement('strong');result.textContent=fixture.goals[0]+' – '+fixture.goals[1];result.style.fontWeight='700';td.append(result);
+   td.append(' ');
+   name(fixture.away);
+  }
+ }
+}
+new MutationObserver(update).observe(tbody,{childList:true});
+document.getElementById('filters').addEventListener('change',()=>setTimeout(update,0));
+update();
+})();</script></body></html>
