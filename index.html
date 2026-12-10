@@ -650,7 +650,7 @@ const names=['Hatstats','PStats','Defensa Hatstats','Mig camp Hatstats','Atac Ha
 const choices=Array.from(filters.querySelectorAll('fieldset:last-of-type input'));
 const active=()=>choices.filter(c=>c.checked&&!c.disabled).map(c=>Number(c.value));
 const nf=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:2});
-const pf=new Intl.NumberFormat('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:3});
+const pf=new Intl.NumberFormat('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt=(v,k)=>v===null?'—':(k===1?pf:nf).format(v);
 const clean=x=>String(x??'').trim();
 const norm=x=>clean(x).replace(/\s+/g,' ').toLocaleLowerCase('ca-ES');
@@ -875,6 +875,7 @@ mark();})();
 (()=>{
  const tbody=document.getElementById('averages-body');
  const nf=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:3});
+ const pf2=new Intl.NumberFormat('ca-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
  const data=Object.values(DADES).map(x=>JSON.parse(x)).flatMap(round=>round.slice(1));
  function update(){
   const selected=[...document.querySelectorAll('#teams input:checked')].map(x=>x.nextElementSibling?.textContent?.trim()).filter(Boolean);
@@ -885,7 +886,7 @@ mark();})();
   tbody.replaceChildren();
   for(const r of summary){
    const tr=document.createElement('tr');
-   [r.name,r.count,nf.format(r.hat),nf.format(r.ps)].forEach((value,i)=>{
+   [r.name,r.count,nf.format(r.hat),pf2.format(r.ps)].forEach((value,i)=>{
     const td=document.createElement('td');td.textContent=value;
     if(i===0){td.style.textAlign='left';td.style.fontWeight='700';}
     if(i===2){td.style.fontWeight='700';td.style.color='var(--accent-dark)';}
