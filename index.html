@@ -522,6 +522,15 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
 .jor-stats .vals strong { color: var(--ink); }
 .jor-stats .sectors { font-size: 0.76rem; color: var(--muted); text-align: right; }
 
+
+.jor-stats .prob { margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
+.jor-stats .prob strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.jor-stats .prob-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; margin-top: 4px; background: var(--surface-alt); border: 1px solid var(--border); }
+.jor-stats .prob-bar span { display: block; height: 100%; }
+.jor-stats .prob-bar .p1 { background: var(--accent); }
+.jor-stats .prob-bar .px { background: #94a3b8; }
+.jor-stats .prob-bar .p2 { background: var(--blue); }
+
 /* Floating SVG Tooltip */
 #chart-tooltip {
   position: fixed;
@@ -688,7 +697,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
   <section aria-labelledby="ca-t" class="card">
     <div class="sec-head">
       <h2 id="ca-t">📅 Calendari i resultats</h2>
-      <p>Temporada regular · 14 jornades · Prem una jornada jugada per veure’n HatStats i PStats</p>
+      <p>Temporada regular · 14 jornades · Prem una jornada jugada per veure’n HatStats, PStats i probabilitats</p>
     </div>
     <div class="cal">
       <div class="jor done"><h3>Jornada 1 <small>14-11-2026</small></h3><ul><li><span class="h"><span data-t="Sobradillo 40">Sobradillo 40</span></span><b>2 – 1</b><span class="a"><span data-t="Santurtzi KE">Santurtzi KE</span></span></li><li><span class="h"><span data-t="buti team 2.0">buti team 2.0</span></span><b>3 – 2</b><span class="a"><span data-t="TXUMI TEAM">TXUMI TEAM</span></span></li><li><span class="h"><span data-t="FigaFactor FC">FigaFactor FC</span></span><b>2 – 0</b><span class="a"><span data-t="los cocos locos">los cocos locos</span></span></li><li><span class="h"><span data-t="Alètic del Besòs">Alètic del Besòs</span></span><b>0 – 7</b><span class="a"><span data-t="Jujainas FC">Jujainas FC</span></span></li></ul></div>
@@ -710,7 +719,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
 </main>
 
 <script>
-const DADES={"jornada1": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"Sobradillo 40\", 1414826.0, 773810666.0, 7.5, 8.5, 10.25, 9.25, 7.25, 8.25, 7.0, 265.0, 28.790000000000003, 103.0, 81.0, 81.0], [\"Santurtzi KE\", 772306.0, 773810666.0, 5.75, 8.0, 8.0, 7.5, 4.25, 5.5, 5.75, 198.0, 21.144, 85.0, 60.0, 53.0], [\"buti team 2.0\", 2241559.0, 773810667.0, 6.25, 10.25, 9.5, 10.75, 10.5, 12.5, 10.0, 302.0, 31.660000000000004, 113.0, 66.0, 123.0], [\"TXUMI TEAM\", 1368171.0, 773810667.0, 7.0, 8.25, 8.0, 8.0, 6.75, 8.5, 5.75, 238.0, 26.137999999999998, 88.0, 75.0, 75.0], [\"FigaFactor FC\", 2826384.0, 773810668.0, 9.5, 8.0, 8.0, 8.0, 5.5, 6.5, 5.75, 254.0, 29.168000000000003, 87.0, 105.0, 62.0], [\"los cocos locos\", 1371254.0, 773810668.0, 8.0, 6.0, 6.75, 6.5, 6.75, 5.0, 7.25, 222.0, 25.332, 68.0, 87.0, 67.0], [\"Alètic del Besòs\", 3456687.0, 773810669.0, 3.5, 4.25, 7.0, 5.5, 4.25, 4.5, 3.0, 129.0, 13.566, 58.0, 33.0, 38.0], [\"Jujainas FC\", 1437596.0, 773810669.0, 5.0, 5.75, 9.5, 6.0, 5.25, 6.25, 6.25, 189.0, 20.262, 76.0, 51.0, 62.0]]", "jornada2": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"Santurtzi KE\", 772306.0, 773810670.0, 7.5, 7.75, 8.0, 7.5, 4.5, 6.0, 5.75, 221.0, 24.65, 84.0, 81.0, 56.0], [\"FigaFactor FC\", 2826384.0, 773810670.0, 8.5, 7.75, 7.75, 7.75, 6.25, 7.75, 6.25, 249.0, 28.228, 84.0, 93.0, 72.0], [\"los cocos locos\", 1371254.0, 773810671.0, 9.25, 6.75, 7.5, 6.75, 5.25, 4.0, 5.75, 228.0, 26.496000000000002, 75.0, 102.0, 51.0], [\"Alètic del Besòs\", 3456687.0, 773810671.0, 3.25, 4.5, 7.0, 5.25, 4.25, 4.5, 3.0, 126.0, 13.106000000000002, 58.0, 30.0, 38.0], [\"TXUMI TEAM\", 1368171.0, 773810672.0, 8.25, 8.25, 8.5, 8.25, 5.75, 8.0, 5.25, 248.0, 27.848, 91.0, 90.0, 67.0], [\"Sobradillo 40\", 1414826.0, 773810672.0, 6.5, 7.5, 8.5, 7.5, 8.25, 9.0, 8.0, 246.0, 26.759999999999998, 85.0, 69.0, 92.0], [\"Jujainas FC\", 1437596.0, 773810673.0, 6.25, 4.75, 8.0, 5.0, 7.0, 8.75, 9.0, 218.0, 24.514000000000003, 62.0, 66.0, 90.0], [\"buti team 2.0\", 2241559.0, 773810673.0, 6.25, 11.0, 10.0, 10.5, 7.75, 12.5, 9.75, 294.0, 30.816, 117.0, 66.0, 111.0]]", "jornada3": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"FigaFactor FC\", 2826384.0, 773810674.0, 8.0, 8.25, 8.0, 8.0, 6.75, 7.75, 6.5, 250.0, 27.882, 88.0, 87.0, 75.0], [\"Jujainas FC\", 1437596.0, 773810674.0, 5.5, 5.25, 8.25, 5.0, 7.0, 8.25, 8.0, 206.0, 22.714000000000002, 65.0, 57.0, 84.0], [\"Sobradillo 40\", 1414826.0, 773810675.0, 7.5, 7.0, 9.5, 7.5, 7.25, 8.75, 8.0, 255.0, 28.308000000000003, 87.0, 81.0, 87.0], [\"buti team 2.0\", 2241559.0, 773810675.0, 5.75, 10.25, 10.0, 10.75, 11.75, 13.25, 7.75, 297.0, 30.916, 115.0, 60.0, 122.0], [\"Santurtzi KE\", 772306.0, 773810676.0, 6.75, 8.0, 7.75, 7.0, 4.5, 5.75, 5.5, 208.0, 22.892000000000003, 82.0, 72.0, 54.0], [\"los cocos locos\", 1371254.0, 773810676.0, 7.75, 6.25, 7.0, 6.5, 5.75, 4.25, 6.5, 211.0, 23.97, 70.0, 84.0, 57.0], [\"Alètic del Besòs\", 3456687.0, 773810677.0, 4.0, 4.5, 7.0, 5.5, 4.5, 4.5, 3.0, 137.0, 14.648000000000001, 59.0, 39.0, 39.0], [\"TXUMI TEAM\", 1368171.0, 773810677.0, 6.75, 9.0, 9.0, 9.0, 5.25, 7.25, 4.75, 231.0, 24.892000000000003, 99.0, 72.0, 60.0]]", "jornada4": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\"], [\"TXUMI TEAM\", 1368171.0, 773810678.0, 8.5, 8.25, 8.25, 8.0, 6.25, 8.75, 5.25, 254.0, 28.73, 89.0, 93.0, 72.0], [\"FigaFactor FC\", 2826384.0, 773810678.0, 9.25, 8.5, 8.75, 8.25, 6.0, 7.0, 6.0, 262.0, 29.714, 93.0, 102.0, 67.0], [\"los cocos locos\", 1371254.0, 773810679.0, 9.0, 6.25, 7.0, 6.75, 6.0, 4.5, 6.75, 230.0, 26.656000000000006, 71.0, 99.0, 60.0], [\"Sobradillo 40\", 1414826.0, 773810679.0, 6.75, 8.0, 9.75, 9.25, 6.5, 8.0, 6.5, 246.0, 26.494, 99.0, 72.0, 75.0], [\"buti team 2.0\", 2241559.0, 773810680.0, 5.75, 11.5, 11.25, 12.5, 9.75, 11.0, 6.5, 292.0, 29.748000000000005, 132.0, 60.0, 100.0], [\"Alètic del Besòs\", 3456687.0, 773810680.0, 3.75, 4.75, 7.25, 5.75, 4.5, 4.75, 3.25, 139.0, 14.632000000000001, 62.0, 36.0, 41.0], [\"Jujainas FC\", 1437596.0, 773810681.0, 6.25, 5.25, 8.0, 5.0, 7.0, 8.0, 7.75, 212.0, 23.782000000000004, 64.0, 66.0, 82.0], [\"Santurtzi KE\", 772306.0, 773810681.0, 6.0, 8.25, 7.75, 7.25, 4.5, 6.0, 5.75, 203.0, 21.868000000000002, 84.0, 63.0, 56.0]]"};
+const DADES={"jornada1": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"Sobradillo 40\", 1414826.0, 773810666.0, 7.5, 8.5, 10.25, 9.25, 7.25, 8.25, 7.0, 265.0, 28.790000000000003, 103.0, 81.0, 81.0, 7.0, 6.25], [\"Santurtzi KE\", 772306.0, 773810666.0, 5.75, 8.0, 8.0, 7.5, 4.25, 5.5, 5.75, 198.0, 21.144, 85.0, 60.0, 53.0, 7.0, 5.5], [\"buti team 2.0\", 2241559.0, 773810667.0, 6.25, 10.25, 9.5, 10.75, 10.5, 12.5, 10.0, 302.0, 31.660000000000004, 113.0, 66.0, 123.0, 7.0, 6.75], [\"TXUMI TEAM\", 1368171.0, 773810667.0, 7.0, 8.25, 8.0, 8.0, 6.75, 8.5, 5.75, 238.0, 26.137999999999998, 88.0, 75.0, 75.0, 7.5, 6.25], [\"FigaFactor FC\", 2826384.0, 773810668.0, 9.5, 8.0, 8.0, 8.0, 5.5, 6.5, 5.75, 254.0, 29.168000000000003, 87.0, 105.0, 62.0, 5.75, 5.25], [\"los cocos locos\", 1371254.0, 773810668.0, 8.0, 6.0, 6.75, 6.5, 6.75, 5.0, 7.25, 222.0, 25.332, 68.0, 87.0, 67.0, 5.5, 5.25], [\"Alètic del Besòs\", 3456687.0, 773810669.0, 3.5, 4.25, 7.0, 5.5, 4.25, 4.5, 3.0, 129.0, 13.566, 58.0, 33.0, 38.0, 5.25, 4.75], [\"Jujainas FC\", 1437596.0, 773810669.0, 5.0, 5.75, 9.5, 6.0, 5.25, 6.25, 6.25, 189.0, 20.262, 76.0, 51.0, 62.0, 5.75, 6.0]]", "jornada2": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"Santurtzi KE\", 772306.0, 773810670.0, 7.5, 7.75, 8.0, 7.5, 4.5, 6.0, 5.75, 221.0, 24.65, 84.0, 81.0, 56.0, 7.25, 5.75], [\"FigaFactor FC\", 2826384.0, 773810670.0, 8.5, 7.75, 7.75, 7.75, 6.25, 7.75, 6.25, 249.0, 28.228, 84.0, 93.0, 72.0, 5.75, 5.5], [\"los cocos locos\", 1371254.0, 773810671.0, 9.25, 6.75, 7.5, 6.75, 5.25, 4.0, 5.75, 228.0, 26.496000000000002, 75.0, 102.0, 51.0, 5.5, 5.0], [\"Alètic del Besòs\", 3456687.0, 773810671.0, 3.25, 4.5, 7.0, 5.25, 4.25, 4.5, 3.0, 126.0, 13.106000000000002, 58.0, 30.0, 38.0, 5.5, 4.75], [\"TXUMI TEAM\", 1368171.0, 773810672.0, 8.25, 8.25, 8.5, 8.25, 5.75, 8.0, 5.25, 248.0, 27.848, 91.0, 90.0, 67.0, 7.5, 6.25], [\"Sobradillo 40\", 1414826.0, 773810672.0, 6.5, 7.5, 8.5, 7.5, 8.25, 9.0, 8.0, 246.0, 26.759999999999998, 85.0, 69.0, 92.0, 6.75, 6.0], [\"Jujainas FC\", 1437596.0, 773810673.0, 6.25, 4.75, 8.0, 5.0, 7.0, 8.75, 9.0, 218.0, 24.514000000000003, 62.0, 66.0, 90.0, 5.75, 6.0], [\"buti team 2.0\", 2241559.0, 773810673.0, 6.25, 11.0, 10.0, 10.5, 7.75, 12.5, 9.75, 294.0, 30.816, 117.0, 66.0, 111.0, 7.0, 7.0]]", "jornada3": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"FigaFactor FC\", 2826384.0, 773810674.0, 8.0, 8.25, 8.0, 8.0, 6.75, 7.75, 6.5, 250.0, 27.882, 88.0, 87.0, 75.0, 5.5, 5.5], [\"Jujainas FC\", 1437596.0, 773810674.0, 5.5, 5.25, 8.25, 5.0, 7.0, 8.25, 8.0, 206.0, 22.714000000000002, 65.0, 57.0, 84.0, 5.75, 6.25], [\"Sobradillo 40\", 1414826.0, 773810675.0, 7.5, 7.0, 9.5, 7.5, 7.25, 8.75, 8.0, 255.0, 28.308000000000003, 87.0, 81.0, 87.0, 6.75, 6.0], [\"buti team 2.0\", 2241559.0, 773810675.0, 5.75, 10.25, 10.0, 10.75, 11.75, 13.25, 7.75, 297.0, 30.916, 115.0, 60.0, 122.0, 7.25, 7.0], [\"Santurtzi KE\", 772306.0, 773810676.0, 6.75, 8.0, 7.75, 7.0, 4.5, 5.75, 5.5, 208.0, 22.892000000000003, 82.0, 72.0, 54.0, 7.0, 5.75], [\"los cocos locos\", 1371254.0, 773810676.0, 7.75, 6.25, 7.0, 6.5, 5.75, 4.25, 6.5, 211.0, 23.97, 70.0, 84.0, 57.0, 5.5, 5.0], [\"Alètic del Besòs\", 3456687.0, 773810677.0, 4.0, 4.5, 7.0, 5.5, 4.5, 4.5, 3.0, 137.0, 14.648000000000001, 59.0, 39.0, 39.0, 5.5, 5.0], [\"TXUMI TEAM\", 1368171.0, 773810677.0, 6.75, 9.0, 9.0, 9.0, 5.25, 7.25, 4.75, 231.0, 24.892000000000003, 99.0, 72.0, 60.0, 7.5, 6.25]]", "jornada4": "[[\"Equip\", \"ID equip\", \"ID partit\", \"Mig camp\", \"Defensa dreta\", \"Defensa central\", \"Defensa esquerra\", \"Atac dret\", \"Atac central\", \"Atac esquerre\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Mig camp Hatstats\", \"Atac Hatstats\", \"TLI defensa\", \"TLI atac\"], [\"TXUMI TEAM\", 1368171.0, 773810678.0, 8.5, 8.25, 8.25, 8.0, 6.25, 8.75, 5.25, 254.0, 28.73, 89.0, 93.0, 72.0, 7.5, 6.0], [\"FigaFactor FC\", 2826384.0, 773810678.0, 9.25, 8.5, 8.75, 8.25, 6.0, 7.0, 6.0, 262.0, 29.714, 93.0, 102.0, 67.0, 5.75, 5.5], [\"los cocos locos\", 1371254.0, 773810679.0, 9.0, 6.25, 7.0, 6.75, 6.0, 4.5, 6.75, 230.0, 26.656000000000006, 71.0, 99.0, 60.0, 5.5, 5.0], [\"Sobradillo 40\", 1414826.0, 773810679.0, 6.75, 8.0, 9.75, 9.25, 6.5, 8.0, 6.5, 246.0, 26.494, 99.0, 72.0, 75.0, 7.0, 6.0], [\"buti team 2.0\", 2241559.0, 773810680.0, 5.75, 11.5, 11.25, 12.5, 9.75, 11.0, 6.5, 292.0, 29.748000000000005, 132.0, 60.0, 100.0, 7.25, 7.0], [\"Alètic del Besòs\", 3456687.0, 773810680.0, 3.75, 4.75, 7.25, 5.75, 4.5, 4.75, 3.25, 139.0, 14.632000000000001, 62.0, 36.0, 41.0, 5.75, 5.0], [\"Jujainas FC\", 1437596.0, 773810681.0, 6.25, 5.25, 8.0, 5.0, 7.0, 8.0, 7.75, 212.0, 23.782000000000004, 64.0, 66.0, 82.0, 5.75, 6.25], [\"Santurtzi KE\", 772306.0, 773810681.0, 6.0, 8.25, 7.75, 7.25, 4.5, 6.0, 5.75, 203.0, 21.868000000000002, 84.0, 63.0, 56.0, 7.25, 6.0]]"};
 window.getDataBindingValue=k=>Promise.resolve(DADES[k]);
 </script>
 
@@ -1099,6 +1108,67 @@ function close(card) {
   card.querySelector('.jor-stats')?.remove();
   if (open === card) open = null;
 }
+
+const T_TLI = [0,0.002,0.004,0.002,0.015,0.026,0.042,0.037,0.075,0.075,0.088,0.107,0.119,0.145,0.160,0.178,0.175,0.213,0.231,0.262,0.276,0.316,0.394,0.455,0.541,0.589,0.630,0.672,0.682,0.685,0.728,0.729,0.765,0.781,0.776,0.793,0.841,0.824,0.859,0.839,0.906,0.912,0.929,0.930,0.959,0.896,0.891,0.926,0.875,0.889,0.928];
+function convTli(tliAtac, tliDefensaRival) {
+  const f = tliAtac - tliDefensaRival;
+  const g = Math.floor(f);
+  const h = Math.floor(g - (g - f) * 2);
+  const clamp = d => Math.max(-23, Math.min(27, d));
+  return (T_TLI[clamp(g) + 23] + T_TLI[clamp(h) + 23]) / 2;
+}
+function quotaAtac(a, d) {
+  const A = 0.867 * Math.pow(Math.max(a - 1.364, 0), 3.118);
+  const D = Math.pow(Math.max(d - 1.364, 0), 3.118);
+  return A + D ? A / (A + D) : 0;
+}
+// row: [Equip, ID equip, ID partit, Mig camp, Defensa dreta, Defensa central, Defensa esquerra,
+//       Atac dret, Atac central, Atac esquerre, Hatstats, Pstats, Defensa Hatstats, Mig camp Hatstats,
+//       Atac Hatstats, TLI defensa, TLI atac]
+function probabilitats(local, visitant) {
+  if (local.length < 17 || visitant.length < 17) return null;
+  const pA = Math.pow(local[3] - 0.75, 3) / (Math.pow(local[3] - 0.75, 3) + Math.pow(visitant[3] - 0.75, 3));
+  const xg = (equip, rival, ocasions) => ocasions * (
+    0.256 * quotaAtac(equip[7], rival[6]) +
+    0.362 * quotaAtac(equip[8], rival[5]) +
+    0.256 * quotaAtac(equip[9], rival[4]) +
+    0.126 * convTli(equip[16], rival[15]));
+  const xgLocal = xg(local, visitant, 10 * pA);
+  const xgVisitant = xg(visitant, local, 10 * (1 - pA));
+  const poisson = x => Array.from({length: 11}, (_, g) => {
+    let factorial = 1;
+    for (let i = 2; i <= g; i++) factorial *= i;
+    return Math.pow(x, g) * Math.exp(-x) / factorial;
+  });
+  const pLocal = poisson(xgLocal), pVisitant = poisson(xgVisitant);
+  let victoriaLocal = 0, empat = 0;
+  for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) {
+    if (i > j) victoriaLocal += pLocal[i] * pVisitant[j];
+    if (i === j) empat += pLocal[i] * pVisitant[j];
+  }
+  return {xgLocal, xgVisitant, victoriaLocal, empat, victoriaVisitant: 1 - victoriaLocal - empat};
+}
+function probRow(local, visitant) {
+  const p = probabilitats(local, visitant);
+  if (!p) return null;
+  const pct = v => (v * 100).toLocaleString('ca-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
+  const xgFmt = v => v.toLocaleString('ca-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const wrap = document.createElement('div');
+  wrap.className = 'prob';
+  const line = document.createElement('div');
+  line.innerHTML = `Probabilitats: <strong>1</strong> ${pct(p.victoriaLocal)} · <strong>X</strong> ${pct(p.empat)} · <strong>2</strong> ${pct(p.victoriaVisitant)} · xG ${xgFmt(p.xgLocal)}–${xgFmt(p.xgVisitant)}`;
+  const bar = document.createElement('div');
+  bar.className = 'prob-bar';
+  bar.setAttribute('aria-hidden', 'true');
+  for (const [cls, v] of [['p1', p.victoriaLocal], ['px', p.empat], ['p2', p.victoriaVisitant]]) {
+    const seg = document.createElement('span');
+    seg.className = cls;
+    seg.style.width = (v * 100) + '%';
+    bar.append(seg);
+  }
+  wrap.append(line, bar);
+  return wrap;
+}
 function statsRow(name, row) {
   const wrap = document.createElement('div');
   const line = document.createElement('div');
@@ -1127,17 +1197,17 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   card.tabIndex = 0;
   card.setAttribute('role', 'button');
   card.setAttribute('aria-expanded', 'false');
-  card.setAttribute('aria-label', `Jornada ${round}: prem per veure HatStats i PStats`);
-  card.title = 'Prem per veure HatStats i PStats';
+  card.setAttribute('aria-label', `Jornada ${round}: prem per veure HatStats, PStats i probabilitats`);
+  card.title = 'Prem per veure HatStats, PStats i probabilitats';
   const toggle = () => {
     if (open === card) { close(card); return; }
     close(open);
     const panel = document.createElement('div');
     panel.className = 'jor-stats';
     panel.setAttribute('role', 'region');
-    panel.setAttribute('aria-label', `HatStats i PStats de la Jornada ${round}`);
+    panel.setAttribute('aria-label', `HatStats, PStats i probabilitats de la Jornada ${round}`);
     const h = document.createElement('h4');
-    h.textContent = 'HatStats i PStats';
+    h.textContent = 'HatStats, PStats i probabilitats';
     panel.append(h);
     for (const li of card.querySelectorAll('li')) {
       const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
@@ -1148,6 +1218,8 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
         const row = teams.get(name.trim().toLocaleLowerCase('ca-ES'));
         if (row) match.append(statsRow(name, row));
       }
+      const rows = names.map(name => teams.get(name.trim().toLocaleLowerCase('ca-ES')));
+      if (rows[0] && rows[1]) { const pr = probRow(rows[0], rows[1]); if (pr) match.append(pr); }
       if (match.children.length) panel.append(match);
     }
     card.append(panel);
