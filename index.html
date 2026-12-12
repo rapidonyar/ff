@@ -130,6 +130,15 @@ header.card::after {
   gap: 14px;
   margin-bottom: 6px;
 }
+.hero-logo-link {
+  display: inline-flex;
+  flex: none;
+  border-radius: 12px;
+  line-height: 0;
+  transition: transform .15s ease, background .15s ease;
+}
+.hero-logo-link:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.18); }
+.hero-logo-link:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 .hero-logo {
   width: 48px;
   height: 48px;
@@ -530,7 +539,7 @@ section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; 
   <header aria-labelledby="title" class="card" data-artifact-component="hero" tabindex="0">
     <div class="hero-content">
       <div class="hero-brand">
-        <img class="hero-logo" src="https://raw.githubusercontent.com/rapidonyar/ff/5afd58611f3e2e32c40a140bd998b2db4793819f/3589594_1.png" alt="Escut FigaFactor FC"/>
+        <a class="hero-logo-link" href="https://stage.hattrick.org/World/Series/?LeagueLevelUnitID=14720&amp;TeamID=2826384" title="Veure la lliga de FigaFactor FC a Hattrick" aria-label="Anar a la lliga de FigaFactor FC a Hattrick"><img class="hero-logo" src="https://raw.githubusercontent.com/rapidonyar/ff/5afd58611f3e2e32c40a140bd998b2db4793819f/3589594_1.png" alt=""/></a>
         <div>
           <div class="kicker">Grup VI.402 · Seguiment per jornada</div>
           <h1 id="title">FigaFactor Estadístiques</h1>
