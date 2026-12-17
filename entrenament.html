@@ -89,7 +89,7 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3
       <h1 class="gt">ENTRENAMENT</h1>
     </div>
     <div class="status">
-      <span class="pill"><b>Dissabte</b> · dades carregades</span>
+      <span class="pill"><b>Dijous</b> · dades carregades</span>
       <span class="pill pend" id="fripill"><b>Divendres 18/12</b> · pendent</span>
     </div>
   </header>
@@ -106,7 +106,7 @@ th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3
       </div>
     </div>
     <div class="legend" style="margin:10px 0 14px">
-      <span><i class="hol"></i>Dissabte</span><span><i class="fil"></i>Divendres</span>
+      <span><i class="hol"></i>Dijous</span><span><i class="fil"></i>Divendres</span>
       <span style="color:var(--good)">▲ puja</span><span style="color:var(--bad)">▼ baixa</span>
       <span class="note" id="scn">Escala de nivell 1 a 8</span>
     </div>
@@ -147,12 +147,12 @@ function renderCmp(){
     const vals=TEAMS.map(t=>agg(t,FR));
     const mx=m==='t'?Math.max(...vals):8;
     const fmt=x=>m==='t'?kf(x):f1(x);
-    h+=`<div class="card metric"><h2>${title}</h2>${FR?`<div class="eyebrow" style="margin-top:-6px">${m==='t'?'Total':'Mitjana'} dissabte → divendres</div>`:''}<div class="bars">`+TEAMS.map((t,i)=>{
+    h+=`<div class="card metric"><h2>${title}</h2>${FR?`<div class="eyebrow" style="margin-top:-6px">${m==='t'?'Total':'Mitjana'} dijous → divendres</div>`:''}<div class="bars">`+TEAMS.map((t,i)=>{
       const txt=FR?`<small>${fmt(agg(t,false))} →</small> ${fmt(vals[i])}`:fmt(vals[i]);
       return `<div class="bar"><span>${t.name.replace(' FC','')}</span><div class="t"><div class="f" style="width:${vals[i]/mx*100}%;background:${t.col}"></div></div><span class="n">${txt}</span></div>`}).join('')+`</div>`;
     let v;
     const dl=TEAMS.map(t=>agg(t,true)-agg(t,false));
-    const chg=FR?'<br>'+TEAMS.map((t,i)=>`${t.name.replace(' FC','')} <b class="${dl[i]>0?'upt':dl[i]<0?'dnt':''}">${m==='t'?skf(dl[i]):sg(dl[i])}</b>`).join(' · ')+' de dissabte a divendres.':'';
+    const chg=FR?'<br>'+TEAMS.map((t,i)=>`${t.name.replace(' FC','')} <b class="${dl[i]>0?'upt':dl[i]<0?'dnt':''}">${m==='t'?skf(dl[i]):sg(dl[i])}</b>`).join(' · ')+' de dijous a divendres.':'';
     if(m==='t'){const d=vals[0]-vals[1];v=(Math.abs(d)<500?'TSI pràcticament igual.':`<b>${d>0?short(TEAMS[0].name):short(TEAMS[1].name)}</b> amb ${kf(Math.abs(d))} més de TSI.`)+chg}
     else{const d=vals[0]-vals[1];v=(Math.abs(d)<0.05?'Empat.':`Avantatge <b>${d>0?short(TEAMS[0].name):short(TEAMS[1].name)}</b> de ${f1(Math.abs(d))} punts.`)+chg}
     h+=`<p class="verdict">${v}</p></div>`;
@@ -168,7 +168,7 @@ function renderTeams(){
   const ticks=T?[-D,-D/2,0,D/2,D]:[...Array(8)].map((_,i)=>i+1);
   const tl=x=>T?(x===0?'0':sn(x)):x;
   const lab=mode==='f'?'forma':mode==='r'?'resistència':'TSI';
-  document.getElementById('scn').textContent=T?'Canvi de TSI respecte a dissabte':'Escala de nivell 1 a 8';
+  document.getElementById('scn').textContent=T?'Canvi de TSI respecte a dijous':'Escala de nivell 1 a 8';
   document.getElementById('teams').innerHTML=TEAMS.map(t=>{
     const a=DATA[t.k],fri=hasFri(t.k);
     let body='';
@@ -181,7 +181,7 @@ function renderTeams(){
         let seg='';
         if(d) seg=`<div class="seg ${d>0?'up':'dn'}" style="left:${P(Math.min(th,fr))};width:calc(${P(Math.max(th,fr))} - ${P(Math.min(th,fr))})"></div>`;
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
-        const tip=`${p.n}: ${lab} dissabte ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
+        const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
         const txt=d==null?'pendent':d>0?'▲ +'+(T?nf(d):d):d<0?'▼ −'+(T?nf(-d):-d):'=';
         body+=`<div class="row"><span class="nm">${p.n}</span><div class="track">${gl}${seg}
           <span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>
@@ -192,10 +192,10 @@ function renderTeams(){
     let sum;
     if(T){
       const tT=a.reduce((s,p)=>s+p.tsi,0),tF=a.reduce((s,p)=>s+p.tv,0),dd=tF-tT;
-      sum=`<div class="sum"><span>Total dissabte <b>${nf(tT)}</b></span>`+(fri?`<span>Divendres <b>${nf(tF)}</b> <span class="dl ${dd>0?'up':dd<0?'dn':''}">${dd>0?'▲':dd<0?'▼':''} ${sn(dd)}</span></span>`:'<span class="note">Divendres pendent</span>')+'</div>';
+      sum=`<div class="sum"><span>Total dijous <b>${nf(tT)}</b></span>`+(fri?`<span>Divendres <b>${nf(tF)}</b> <span class="dl ${dd>0?'up':dd<0?'dn':''}">${dd>0?'▲':dd<0?'▼':''} ${sn(dd)}</span></span>`:'<span class="note">Divendres pendent</span>')+'</div>';
     }else{
       const mTh=avg(a.map(p=>val(p,mode,false)));
-      sum=`<div class="sum"><span>Mitjana dissabte <b>${f1(mTh)}</b></span>`;
+      sum=`<div class="sum"><span>Mitjana dijous <b>${f1(mTh)}</b></span>`;
       if(fri){const mFr=avg(a.map(p=>val(p,mode,true)));const dd=mFr-mTh;
         sum+=`<span>Divendres <b>${f1(mFr)}</b> <span class="dl ${dd>0.04?'up':dd<-0.04?'dn':''}">${dd>0.04?'▲':dd<-0.04?'▼':''} ${sg(dd)}</span></span>`}
       else sum+=`<span class="note">Divendres pendent</span>`;
@@ -217,7 +217,7 @@ function renderLines(){
   }
   h+=`<tr><td><b>Equip</b></td>`+cols.map(([k,f])=>`<td><b>${f1(avg(DATA[k].map(p=>p[f])))}</b></td>`).join('')+'</tr></tbody>';
   document.getElementById('lines').innerHTML=h;
-  document.getElementById('lnote').textContent=`Mitjana de forma / resistència dels titulars (dades de ${fri?'divendres':'dissabte'}). ${sh[0]} ${TEAMS[0].form}, ${sh[1]} ${TEAMS[1].form} (els extrems compten dins del mig del camp).`;
+  document.getElementById('lnote').textContent=`Mitjana de forma / resistència dels titulars (dades de ${fri?'divendres':'dijous'}). ${sh[0]} ${TEAMS[0].form}, ${sh[1]} ${TEAMS[1].form} (els extrems compten dins del mig del camp).`;
 }
 function setMode(m){mode=m;
   for(const [id,k] of [['tf','f'],['tr','r'],['tt','t']]) document.getElementById(id).setAttribute('aria-pressed',m===k);
