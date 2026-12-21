@@ -738,10 +738,6 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
       <tbody id="averages-body"></tbody>
     </table>
   </section>
-<section class="card scroll" id="ff-filtered-stats" aria-labelledby="ff-filtered-title">
-<div class="sec-head"><h2 id="ff-filtered-title">📊 Estadístiques dels partits inclosos</h2><p id="ff-filtered-count"></p></div>
-<table><thead><tr><th>Equip</th><th>Partits</th><th>HatStats</th><th>PStats</th><th>Defensa</th><th>Mig camp</th><th>Atac</th><th>TLI defensa</th><th>TLI atac</th></tr></thead><tbody id="ff-filtered-body"></tbody></table>
-<p class="ff-filter-note">Mitjanes només dels partits marcats al calendari. No modifica la classificació oficial.</p></section>
 <section aria-labelledby="ca-t" class="card">
     <div class="sec-head">
       <h2 id="ca-t">📅 Calendari i resultats</h2>
@@ -1707,34 +1703,5 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ec01406326df421c86223388f28f4ca9"}'></script><!-- End Cloudflare Web Analytics -->
-<script>
-(()=>{
- const tbody=document.getElementById('ff-filtered-body');
- const columns=[10,11,12,13,14,15,16];
- const all=new Map();
- for(const raw of Object.values(DADES)){
-  const table=JSON.parse(raw);
-  for(const row of table.slice(1)){
-   const name=String(row[0]);
-   if(!all.has(name))all.set(name,[]);
-   all.get(name).push(row);
-  }
- }
- const fmt=(v,k)=>v.toLocaleString('ca-ES',{minimumFractionDigits:k===11?2:1,maximumFractionDigits:2});
- const names=[...document.querySelectorAll('section[aria-labelledby="cl-t"] tbody [data-t]')].map(x=>x.dataset.t);
- for(const name of names){
-  const rows=all.get(name)||[];
-  const tr=document.createElement('tr');
-  const values=[name,String(rows.length),...columns.map(k=>{
-   const valid=rows.map(r=>Number(r[k])).filter(Number.isFinite);
-   return valid.length?fmt(valid.reduce((a,b)=>a+b,0)/valid.length,k):'—';
-  })];
-  values.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===0)td.style.textAlign='left';tr.append(td)});
-  tbody.append(tr);
- }
- const total=[...all.values()].reduce((n,rows)=>n+rows.length,0)/2;
- document.getElementById('ff-filtered-count').textContent=total+' de 24 partits inclosos · '+(24-total)+' exclosos';
-})();
-</script>
 </body>
 </html>
