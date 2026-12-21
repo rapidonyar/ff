@@ -738,6 +738,10 @@ section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] the
       <tbody id="averages-body"></tbody>
     </table>
   </section>
+<section class="card scroll" id="ff-filtered-stats" aria-labelledby="ff-filtered-title">
+<div class="sec-head"><h2 id="ff-filtered-title">📊 Estadístiques dels partits inclosos</h2><p id="ff-filtered-count"></p></div>
+<table><thead><tr><th>Equip</th><th>Partits</th><th>HatStats</th><th>PStats</th><th>Defensa</th><th>Mig camp</th><th>Atac</th><th>TLI defensa</th><th>TLI atac</th></tr></thead><tbody id="ff-filtered-body"></tbody></table>
+<p class="ff-filter-note">Mitjanes només dels partits marcats al calendari. No modifica la classificació oficial.</p></section>
 <section aria-labelledby="ca-t" class="card">
     <div class="sec-head">
       <h2 id="ca-t">📅 Calendari i resultats</h2>
@@ -1354,37 +1358,9 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
  });
  const subtitle=document.querySelector('#ca-t')?.parentElement?.querySelector('p');
  if(subtitle){const note=document.createElement('p');note.className='ff-filter-note';
-  note.textContent='Les caselles verdes inclouen el partit en els càlculs. Desmarca per excloure’l; la pàgina es recalcularà automàticament. Selecció guardada en aquest navegador.';
+  note.textContent='Desmarca un partit per excloure’l només de les estadístiques i projeccions. La classificació oficial, els resultats i els punts es mantenen intactes. La selecció es desa en aquest navegador.';
   subtitle.after(note);
  }
- // Classificació de partits seleccionats: es recalcula sense alterar el calendari original.
- const standings=new Map();
- document.querySelectorAll('section[aria-labelledby="cl-t"] tbody tr').forEach(tr=>{
-  const name=tr.querySelector('[data-t]')?.dataset.t;
-  if(name)standings.set(name,{name,tr,pj:0,pg:0,pe:0,pp:0,gf:0,gc:0,pts:0});
- });
- for(const li of document.querySelectorAll('.cal .jor.done li')){
-  if(excluded.has(String(li.dataset.matchId)))continue;
-  const a=li.querySelector('.h [data-t]')?.dataset.t,b=li.querySelector('.a [data-t]')?.dataset.t;
-  const score=li.querySelector('b')?.textContent.match(/(\d+)\s*[–-]\s*(\d+)/);
-  if(!score||!standings.has(a)||!standings.has(b))continue;
-  const h=standings.get(a),v=standings.get(b),x=Number(score[1]),y=Number(score[2]);
-  h.pj++;v.pj++;h.gf+=x;h.gc+=y;v.gf+=y;v.gc+=x;
-  if(x>y){h.pg++;v.pp++;h.pts+=3}else if(x<y){v.pg++;h.pp++;v.pts+=3}else{h.pe++;v.pe++;h.pts++;v.pts++}
- }
- const sorted=[...standings.values()].sort((a,b)=>b.pts-a.pts||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf||a.name.localeCompare(b.name,'ca'));
- const tbody=document.querySelector('section[aria-labelledby="cl-t"] tbody');
- sorted.forEach((t,i)=>{
-  const cells=t.tr.children;
-  cells[1].querySelector('span').textContent=i+1;
-  cells[1].querySelector('span').className='pos-badge'+(i<3?' pos-'+(i+1):'');
-  [t.pj,t.pg,t.pe,t.pp,t.gf,t.gc].forEach((v,k)=>cells[3+k].textContent=v);
-  const dg=t.gf-t.gc;cells[9].textContent=(dg>0?'+':'')+dg;
-  cells[9].className=dg>0?'dg-pos':dg<0?'dg-neg':'';
-  cells[10].textContent=t.pts;
-  tbody.append(t.tr);
- });
- document.querySelector('#cl-t').textContent='🏆 Classificació · Partits inclosos ('+(24-excluded.size)+' de 24)';
 })();
 </script>
 
@@ -1398,7 +1374,6 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   const ensure = n => { if (!punts.has(n)) punts.set(n, {pts: 0, xpts: 0}); return punts.get(n); };
   for (const li of document.querySelectorAll('.cal .jor.done li')) {
     const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
-    if(window.FF_EXCLUDED_SET.has(String(li.dataset.matchId)))continue;
     const score = /^(\d+)\s*[–-]\s*(\d+)$/.exec(li.querySelector('b')?.textContent.trim() || '');
     if (names.length !== 2 || !score) continue;
     const gh = +score[1], ga = +score[2];
@@ -1732,5 +1707,34 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ec01406326df421c86223388f28f4ca9"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(()=>{
+ const tbody=document.getElementById('ff-filtered-body');
+ const columns=[10,11,12,13,14,15,16];
+ const all=new Map();
+ for(const raw of Object.values(DADES)){
+  const table=JSON.parse(raw);
+  for(const row of table.slice(1)){
+   const name=String(row[0]);
+   if(!all.has(name))all.set(name,[]);
+   all.get(name).push(row);
+  }
+ }
+ const fmt=(v,k)=>v.toLocaleString('ca-ES',{minimumFractionDigits:k===11?2:1,maximumFractionDigits:2});
+ const names=[...document.querySelectorAll('section[aria-labelledby="cl-t"] tbody [data-t]')].map(x=>x.dataset.t);
+ for(const name of names){
+  const rows=all.get(name)||[];
+  const tr=document.createElement('tr');
+  const values=[name,String(rows.length),...columns.map(k=>{
+   const valid=rows.map(r=>Number(r[k])).filter(Number.isFinite);
+   return valid.length?fmt(valid.reduce((a,b)=>a+b,0)/valid.length,k):'—';
+  })];
+  values.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===0)td.style.textAlign='left';tr.append(td)});
+  tbody.append(tr);
+ }
+ const total=[...all.values()].reduce((n,rows)=>n+rows.length,0)/2;
+ document.getElementById('ff-filtered-count').textContent=total+' de 24 partits inclosos · '+(24-total)+' exclosos';
+})();
+</script>
 </body>
 </html>
