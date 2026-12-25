@@ -1,59 +1,55 @@
 equip;jugador;id;forma;resistencia;tsi;lesionat;sancionat;darrera_posicio
-FigaFactor FC;Albalonga;502747537;6;7;16250;;;GK
-FigaFactor FC;Ioniţă;462713985;6;5;1950;;;RB
-FigaFactor FC;Machado Rocha;463721242;6;5;11690;;;CD
+FigaFactor FC;Albalonga;502747537;6;7;16410;;;GK
+FigaFactor FC;Ioniţă;462713985;6;5;1940;;;RB
+FigaFactor FC;Machado Rocha;463721242;6;5;11480;;;CD
 FigaFactor FC;Abrodos;501684287;6;6;1980;;;LB
-FigaFactor FC;Stanciu;491005507;6;8;57580;;;IM
-FigaFactor FC;Todorov;501256382;8;7;43400;;;IM
-FigaFactor FC;Grimau;501299787;5;8;10780;;;RW
-FigaFactor FC;Carul;501523456;5;7;38440;;;IM
-FigaFactor FC;Marguerite;469114975;5;5;13140;;;FW
-FigaFactor FC;Knievel;474123038;7;6;15170;;;FW
-FigaFactor FC;Taberné;501309586;7;7;15460;;;LW
-FigaFactor FC;Hur;497316488;7;8;57290;;;IM
-FigaFactor FC;Kalogerakis;518198738;6;5;1770;;;IM
-FigaFactor FC;Valles;496056427;6;6;2180;;;RB
-FigaFactor FC;Tshiamala;501289174;6;7;12940;;;RW
-FigaFactor FC;Hengl;472047127;4;6;2410;;;CD
-FigaFactor FC;Sahli;501875697;6;6;740;;;FW
-FigaFactor FC;Valderrama;501643553;8;6;1350;;;CD
-FigaFactor FC;Lanus García;501595550;6;6;2490;si;;GK
-FigaFactor FC;Keserű;512502921;5;7;21460;;;IM
-FigaFactor FC;Chauta;501814919;6;6;1620;;;LB
-FigaFactor FC;Castellón;465895671;5;5;3350;;;FW
-FigaFactor FC;Camazón;501299777;4;6;340;;;LB
-FigaFactor FC;Kılıçer;499567153;6;8;13670;;;LW
-FigaFactor FC;Barraquer;501299778;6;7;1280;;;RB
-FigaFactor FC;García de Llanilla;501299789;4;7;2520;;;FW
-FigaFactor FC;Rubio Saenz;501299784;6;7;2350;;;RB
+FigaFactor FC;Stanciu;491005507;6;8;59510;;;IM
+FigaFactor FC;Todorov;501256382;7;7;31100;si;;IM
+FigaFactor FC;Grimau;501299787;5;8;11520;;;IM
+FigaFactor FC;Carul;501523456;6;7;42520;;;IM
+FigaFactor FC;Marguerite;469114975;5;5;13280;;;FW
+FigaFactor FC;Knievel;474123038;6;6;14680;;;FW
+FigaFactor FC;Taberné;501309586;7;7;15440;;;IM
+FigaFactor FC;Hur;497316488;7;8;58850;;;IM
+FigaFactor FC;Kalogerakis;518198738;5;5;1950;;;IM
+FigaFactor FC;Valles;496056427;6;6;2060;;;RB
+FigaFactor FC;Tshiamala;501289174;5;7;11850;;;RW
+FigaFactor FC;Hengl;472047127;5;6;2890;;;CD
+FigaFactor FC;Sahli;501875697;5;6;690;;;FW
+FigaFactor FC;Valderrama;501643553;7;6;1300;;;CD
+FigaFactor FC;Lanus García;501595550;6;6;2660;;;GK
+FigaFactor FC;Keserű;512502921;6;7;24850;;;RW
+FigaFactor FC;Chauta;501814919;6;6;1580;;;LB
+FigaFactor FC;Castellón;465895671;4;5;3210;;;FW
+FigaFactor FC;Camazón;501299777;4;6;350;;;LB
+FigaFactor FC;Kılıçer;499567153;5;8;13170;;;LW
+FigaFactor FC;Barraquer;501299778;6;7;1350;;;RB
+FigaFactor FC;Eskildsen;518776979;6;4;1070;;;
+FigaFactor FC;Malantrucco;518291196;6;5;830;;;GK
+FigaFactor FC;García de Llanilla;501299789;4;7;2440;;;FW
+FigaFactor FC;Rubio Saenz;501299784;6;7;2430;;;RB
 FigaFactor FC;Ezgin;430699760;4;1;0;si;;LW
-buti team 2.0;Posquieres;490461362;7;8;36020;;;GK
-buti team 2.0;Garcés de Marcilla;483174391;8;7;50880;;;CD
-buti team 2.0;Štokić;474071349;6;6;23040;;;LW
-buti team 2.0;Bałchanowski;491207795;6;8;54760;;;CD
-buti team 2.0;Vásárhelyi;485329928;7;7;59340;;;IM
-buti team 2.0;Petersen;496786173;5;8;48910;;;IM
-buti team 2.0;Fruchart;491246284;6;8;75910;;;FW
-buti team 2.0;St Alban;490248830;6;8;96080;;;IM
-buti team 2.0;Massé;488311988;7;8;78110;;;FW
-buti team 2.0;Giač;498606282;5;8;45120;;;IM
-buti team 2.0;Kunda;498603919;8;8;64910;;;RW
-buti team 2.0;Marcaccio;491049874;7;8;48960;;;RB
-buti team 2.0;Fulea;458068514;7;4;80;;;GK
-buti team 2.0;Velardi;488175141;6;8;99650;;;IM
-buti team 2.0;Kooij;485743921;7;7;41820;;;CD
-buti team 2.0;Fernandes;442632858;4;1;0;;;FW
-buti team 2.0;Capataz;447095834;5;2;30;;;LB
-buti team 2.0;Moukandjo;443749123;6;1;0;;;FW
-buti team 2.0;Warman;518166891;5;6;1550;;;IM
-buti team 2.0;Abeso;518178802;6;5;2110;;;RW
-buti team 2.0;Rautelin;518178675;5;5;1480;;;LW
-buti team 2.0;Zachariadis;441699044;6;1;0;;;IM
-buti team 2.0;Le Roux;447111553;6;2;110;;;IM
-buti team 2.0;Gower;448828850;4;1;0;;;FW
-buti team 2.0;Møll;443442775;2;1;0;;;FW
-buti team 2.0;Cassave;444116517;2;1;0;;;IM
-buti team 2.0;Elguezabal;501596160;8;8;1260;;;RB
-buti team 2.0;Schoukens;437779063;5;1;0;si;;LB
-buti team 2.0;Conejero;518537035;6;5;460;;;FW
-buti team 2.0;天隽 (Tianjun) ;442177281;4;1;0;;;LB
+Sobradillo 40;Veciana;456740926;3;3;560;;;RW
+Sobradillo 40;Candia;456740939;7;4;440;;;FW
+Sobradillo 40;Guirola;474122767;6;6;4100;;;RB
+Sobradillo 40;Azkarreta;480363771;4;7;9570;;;FW
+Sobradillo 40;Terrona;468730494;5;5;3790;;;FW
+Sobradillo 40;Sadzawicki;472474793;7;6;150970;;;IM
+Sobradillo 40;Groot;455248324;6;4;2710;;;LB
+Sobradillo 40;Amengual;488845131;5;7;2090;;;LB
+Sobradillo 40;Comalada;488845094;6;7;4000;;;CD
+Sobradillo 40;Franqueza;472421039;4;6;2280;;;IM
+Sobradillo 40;Vallejo;462845950;4;4;1630;si;;RB
+Sobradillo 40;Holten;476297228;7;7;139790;;;IM
+Sobradillo 40;Bordás;482129378;6;7;3260;;;IM
+Sobradillo 40;Endara;502447549;5;8;6970;;;GK
+Sobradillo 40;Figueira;490041869;8;8;8880;;;CD
+Sobradillo 40;Capus;460862820;5;5;5680;;;RW
+Sobradillo 40;Manzano López;502447546;2;8;2470;;;CD
+Sobradillo 40;Cardona;488259761;7;7;1690;;;RB
+Sobradillo 40;Aldui;477357882;7;6;5050;si;;IM
+Sobradillo 40;Karala;450039883;8;3;70;;;FW
+Sobradillo 40;Sperandio;469074551;6;5;3090;;;FW
+Sobradillo 40;Roncaglione;456652263;6;4;1970;;;LW
+Sobradillo 40;Cicarello;471639435;6;6;68560;;;CD
+Sobradillo 40;Hutton;458246926;2;3;330;;;LW

@@ -4,12 +4,12 @@ FigaFactor FC;Ioniţă;462713985;6;5;1950;;;RB
 FigaFactor FC;Machado Rocha;463721242;6;5;11690;;;CD
 FigaFactor FC;Abrodos;501684287;6;6;1980;;;LB
 FigaFactor FC;Stanciu;491005507;6;8;57580;;;IM
-FigaFactor FC;Todorov;501256382;8;7;43400;si;;IM
-FigaFactor FC;Grimau;501299787;5;8;10780;;;RW
+FigaFactor FC;Todorov;501256382;8;7;29940;si;;IM
+FigaFactor FC;Grimau;501299787;5;8;10780;;;IM
 FigaFactor FC;Carul;501523456;5;7;38440;;;IM
 FigaFactor FC;Marguerite;469114975;5;5;13140;;;FW
-FigaFactor FC;Knievel;474123038;7;6;15570;;;FW
-FigaFactor FC;Taberné;501309586;7;7;15460;;;LW
+FigaFactor FC;Knievel;474123038;7;6;15670;;;FW
+FigaFactor FC;Taberné;501309586;7;7;15460;;;IM
 FigaFactor FC;Hur;497316488;7;8;57290;;;IM
 FigaFactor FC;Kalogerakis;518198738;6;5;1770;;;IM
 FigaFactor FC;Valles;496056427;6;6;2180;;;RB
@@ -17,38 +17,39 @@ FigaFactor FC;Tshiamala;501289174;6;7;12940;;;RW
 FigaFactor FC;Hengl;472047127;4;6;2410;;;CD
 FigaFactor FC;Sahli;501875697;6;6;740;;;FW
 FigaFactor FC;Valderrama;501643553;8;6;1350;;;CD
-FigaFactor FC;Lanus García;501595550;6;6;2560;si;;GK
-FigaFactor FC;Keserű;512502921;5;7;21460;;;IM
+FigaFactor FC;Lanus García;501595550;6;6;2660;si;;GK
+FigaFactor FC;Keserű;512502921;5;7;21460;;;RW
 FigaFactor FC;Chauta;501814919;6;6;1620;;;LB
 FigaFactor FC;Castellón;465895671;5;5;3350;;;FW
 FigaFactor FC;Camazón;501299777;4;6;340;;;LB
 FigaFactor FC;Kılıçer;499567153;6;8;13670;;;LW
 FigaFactor FC;Barraquer;501299778;6;7;1280;;;RB
+FigaFactor FC;Eskildsen;518776979;6;4;1080;;;
+FigaFactor FC;Malantrucco;518291196;6;5;830;;;GK
 FigaFactor FC;García de Llanilla;501299789;4;7;2520;;;FW
 FigaFactor FC;Rubio Saenz;501299784;6;7;2350;;;RB
 FigaFactor FC;Ezgin;430699760;4;1;0;si;;LW
-FigaFactor FC;Margarit;518747850;6;4;1620;;;
-Sobradillo 40;Veciana;456740926;4;3;630;;;RB
+Sobradillo 40;Veciana;456740926;4;3;630;;;RW
 Sobradillo 40;Candia;456740939;7;4;460;;;FW
 Sobradillo 40;Guirola;474122767;5;6;3610;;;RB
 Sobradillo 40;Azkarreta;480363771;3;7;8100;;;FW
 Sobradillo 40;Terrona;468730494;5;6;3580;;;FW
 Sobradillo 40;Sadzawicki;472474793;6;6;142210;;;IM
 Sobradillo 40;Groot;455248324;5;4;2460;;;LB
-Sobradillo 40;Amengual;488845131;5;7;1980;;;LW
-Sobradillo 40;Comalada;488845094;6;7;3750;;;IM
-Sobradillo 40;Franqueza;472421039;4;5;2260;;;CD
-Sobradillo 40;Vallejo;462845950;4;5;1670;si;;RB
+Sobradillo 40;Amengual;488845131;5;7;1980;;;LB
+Sobradillo 40;Comalada;488845094;6;7;3750;;;CD
+Sobradillo 40;Franqueza;472421039;4;5;2260;;;IM
+Sobradillo 40;Vallejo;462845950;4;5;1710;si;;RB
 Sobradillo 40;Holten;476297228;7;7;134020;;;IM
 Sobradillo 40;Bordás;482129378;6;7;3250;;;IM
 Sobradillo 40;Endara;502447549;6;7;7310;;;GK
-Sobradillo 40;Figueira;490041869;7;8;8860;;;GK
+Sobradillo 40;Figueira;490041869;7;8;8860;;;CD
 Sobradillo 40;Capus;460862820;3;5;4750;;;RW
-Sobradillo 40;Manzano López;502447546;2;7;2460;;;RB
-Sobradillo 40;Cardona;488259761;7;7;1580;;;RW
-Sobradillo 40;Aldui;477357882;6;6;5380;si;;IM
+Sobradillo 40;Manzano López;502447546;2;7;2460;;;CD
+Sobradillo 40;Cardona;488259761;7;7;1580;;;RB
+Sobradillo 40;Aldui;477357882;6;6;4620;si;;IM
 Sobradillo 40;Karala;450039883;8;3;90;;;FW
 Sobradillo 40;Sperandio;469074551;6;6;3230;;;FW
 Sobradillo 40;Roncaglione;456652263;6;4;2230;;;LW
 Sobradillo 40;Cicarello;471639435;6;6;83910;;;CD
-Sobradillo 40;Hutton;458246926;3;3;410;;;RB
+Sobradillo 40;Hutton;458246926;3;3;410;;;LW
