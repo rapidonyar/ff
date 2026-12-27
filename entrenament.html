@@ -58,7 +58,7 @@ h1 .o{color:var(--own)} h1 .r{color:var(--riv)} h1 .v{color:var(--ink3);font-wei
 .scale span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
 .line{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);margin-top:8px;font-weight:600}
 .row{display:grid;grid-template-columns:122px 1fr 62px;gap:8px;align-items:center;height:30px}
-.row .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm{font-size:14px;display:flex;align-items:center;gap:3px;min-width:0}.row .nm .nmt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.row .nm .espb{flex:none}
 .track{position:relative;height:100%}
 .track::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--grid)}
 .gl{position:absolute;top:4px;bottom:4px;width:1px;background:var(--grid)}
@@ -153,7 +153,7 @@ const DATA = {"own":[{"n":"Albalonga","l":"PO","tsi":16410,"fo":6,"re":7,"fv":nu
 const TEAMS=[{k:'rival',name:'Sobradillo 40',col:'var(--own)',form:'3-5-2',role:'Local'},{k:'own',name:'FigaFactor FC',col:'var(--riv)',form:'3-5-2',role:'Visitant'}];
 const short=n=>n.replace(' FC','');
 const ESP={'Ràpid':'⚡','Tècnic':'🔧','Joc aeri':'👤','Potent':'🛡️','Imprevisible':'🎲','Resistent':'❤️'};
-const badge=p=>`${p.esp?` <span title="${p.esp}">${ESP[p.esp]||''}</span>`:''}${p.inj?' <span title="Lesionat" style="color:#d93a36;font-weight:800">✚</span>':''}${p.red?' <span title="Sancionat (vermella)">🟥</span>':''}`;
+const badge=p=>`${p.esp?` <span class="espb" title="${p.esp}">${ESP[p.esp]||''}</span>`:''}${p.inj?' <span class="espb" title="Lesionat" style="color:#d93a36;font-weight:800">✚</span>':''}${p.red?' <span class="espb" title="Sancionat (vermella)">🟥</span>':''}`;
 const LN={PO:'Porter',DF:'Defenses',MC:'Mig del camp',DV:'Davanters'};
 let mode='f';
 const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
@@ -252,7 +252,7 @@ function renderTeams(){
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
         const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
         const txt=d==null?'pendent':d>0?'▲ +'+(T?f1(d/th0*100)+'%':d):d<0?'▼ −'+(T?f1(-d/th0*100)+'%':-d):'=';
-        body+=`<div class="row" data-k="${t.k}" data-i="${pi}" title="Prem per intercanviar"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}
+        body+=`<div class="row" data-k="${t.k}" data-i="${pi}" title="Prem per intercanviar"><span class="nm"><span class="nmt">${p.n}</span>${badge(p)}</span><div class="track">${gl}${seg}
           <span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>
           ${fr!=null?`<span class="dot v" style="--c:${t.col};left:${P(fr)}" title="${tip}"></span>`:''}</div>
           <span class="dl ${d>0?'up':d<0?'dn':''}">${txt}</span></div>`;
@@ -270,7 +270,7 @@ function renderTeams(){
         const gl=ticks.map(g=>`<div class="gl" style="left:${P(g)}"></div>`).join('');
         const tip=`${p.n}: ${lab} dijous ${T?nf(th0):th0}`+(fr0!=null?`, divendres ${T?nf(fr0):fr0}`:'');
         const txt=dd==null?'pendent':dd>0?'▲ +'+(T?f1(dd/th0*100)+'%':dd):dd<0?'▼ −'+(T?f1(-dd/th0*100)+'%':-dd):'=';
-        sb+=`<div class="row ${selSub&&selSub.k===t.k&&selSub.i===pi?'sel':''}" data-k="${t.k}" data-sub="${pi}" title="Prem per marcar-lo"><span class="nm">${p.n}${badge(p)}</span><div class="track">${gl}${seg}<span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>${fr!=null?`<span class="dot v" style="--c:${t.col};left:${P(fr)}" title="${tip}"></span>`:''}</div><span class="dl ${dd>0?'up':dd<0?'dn':''}">${txt}</span></div>`;
+        sb+=`<div class="row ${selSub&&selSub.k===t.k&&selSub.i===pi?'sel':''}" data-k="${t.k}" data-sub="${pi}" title="Prem per marcar-lo"><span class="nm"><span class="nmt">${p.n}</span>${badge(p)}</span><div class="track">${gl}${seg}<span class="dot" style="--c:${t.col};left:${P(th)}" title="${tip}"></span>${fr!=null?`<span class="dot v" style="--c:${t.col};left:${P(fr)}" title="${tip}"></span>`:''}</div><span class="dl ${dd>0?'up':dd<0?'dn':''}">${txt}</span></div>`;
       }
       body+=`<details class="subs"><summary>Suplents (${subs.length})</summary>${sb}</details>`;
     }
